@@ -140,8 +140,21 @@ Component({
       this.setData({ popupVisible: false });
     },
 
-    onSelectPurpose(this: Comp, e: { currentTarget: { dataset: { value: PurposePurpose } } }) {
-      const purpose = e.currentTarget.dataset.value;
+    /**
+     * TDesign t-radio-group 的 change 事件把选中值放在 e.detail.value；
+     * 兼容性兜底再读一次 dataset.value（老版本 t-radio + data-value 写法）。
+     */
+    onSelectPurpose(
+      this: Comp,
+      e: {
+        detail?: { value?: PurposePurpose };
+        currentTarget?: { dataset?: { value?: PurposePurpose } };
+      },
+    ) {
+      const purpose = e?.detail?.value ?? e?.currentTarget?.dataset?.value;
+      if (!purpose) {
+        return;
+      }
       this.applyGate({ purpose });
     },
 

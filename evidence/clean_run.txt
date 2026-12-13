@@ -1,4 +1,4 @@
-=== /home/ubuntuuser/work/2655-podcast-intro-request @ 2026-12-13T02:48:42Z ===
+=== /home/ubuntuuser/work/2655-podcast-intro-request @ 2026-12-13T08:16:27Z ===
 
 --- node/npm ---
 v22.22.3
@@ -8,6 +8,7 @@ v22.22.3
 exit=0 (0 errors)
 
 --- jest --coverage ---
+PASS tests/component.test.ts
 PASS tests/wiring.test.ts
 PASS tests/logic.test.ts
 ----------|---------|----------|---------|---------|-------------------
@@ -18,10 +19,10 @@ All files |     100 |    93.75 |     100 |     100 |
  mock.ts  |     100 |      100 |     100 |     100 |                   
 ----------|---------|----------|---------|---------|-------------------
 
-Test Suites: 2 passed, 2 total
-Tests:       45 passed, 45 total
+Test Suites: 3 passed, 3 total
+Tests:       62 passed, 62 total
 Snapshots:   0 total
-Time:        2.92 s
+Time:        2.713 s, estimated 3 s
 Ran all test suites.
 
 --- 文件清单（不含 node_modules / coverage / .git）---
@@ -34,6 +35,7 @@ Ran all test suites.
 ./components/podcast-intro-request/index.wxss
 ./evidence/clean_run.txt
 ./evidence/patch_review.json
+./evidence/shots_run.txt
 ./jest.config.js
 ./package-lock.json
 ./package.json
@@ -47,6 +49,7 @@ Ran all test suites.
 ./screenshots/07-状态按钮三种.png
 ./src/logic.ts
 ./src/mock.ts
+./tests/component.test.ts
 ./tests/logic.test.ts
 ./tests/wiring.test.ts
 ./tools/shoot.mjs
