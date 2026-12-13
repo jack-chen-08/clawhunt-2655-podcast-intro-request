@@ -2,7 +2,8 @@
 
 会员空间平台 · 创始人播客栏目 · 嘉宾卡 action slot 里的「请平台引荐」按钮与申请弹层。
 
-**本机实测：`33 passed`，语句/函数/行覆盖 100%，分支 93.75%，`tsc --noEmit` 0 错误。**
+**本机实测（Node v22.22.3 / npm 10.9.8）：`45 passed`（2 个测试文件），
+语句/函数/行覆盖 100%，分支 93.75%，`tsc --noEmit` 0 错误。**
 完整输出见 `evidence/clean_run.txt`。
 
 ## 目录
@@ -17,9 +18,12 @@ src/
   logic.ts     全部可判定逻辑（提交闸门、状态映射、返回码映射）
   mock.ts      接口桩：四种返回 + 三种未关闭状态 + 顺序 transport
 tests/
-  logic.test.ts  33 个用例，按 AC 分组
+  logic.test.ts   33 个用例，按 AC 分组（判定逻辑本身）
+  wiring.test.ts  12 个用例，静态核对 wxml/json 确实接上了 logic 的判定
 preview/
   index.html   高保真静态预览（截图用，样式与 wxss 同构）
+tools/
+  shoot.mjs    用 Chromium 重新生成 screenshots/ 七张图（可复现，非手绘）
 screenshots/   7 张验收截图
 evidence/      运行日志
 ```
@@ -27,10 +31,40 @@ evidence/      运行日志
 ## 运行与测试
 
 ```bash
-npm install
+npm install             # 环境：Node ≥ 18（实测 v22.22.3）
 npx tsc --noEmit        # 类型检查
-npx jest --coverage     # 单元测试 + 覆盖率
+npx jest --coverage     # 单元测试 + 覆盖率（45 passed）
 ```
+
+重新生成验收截图（可选，需要本机 Chromium）：
+
+```bash
+npm i -D playwright-core      # 已随 devDependencies 安装
+node tools/shoot.mjs          # 输出到 screenshots/，逐张打印 state 名
+CHROME_PATH=/path/to/chrome node tools/shoot.mjs   # 指定浏览器
+```
+
+## 怎么挂进宿主页
+
+组件不依赖具体页面，宿主页（S3-MINI 的嘉宾卡页面）两步接进去：
+
+```json
+// pages/episode/index.json
+{ "usingComponents": { "podcast-intro-request": "../../components/podcast-intro-request/index" } }
+```
+
+```html
+<!-- pages/episode/index.wxml -->
+<podcast-intro-request
+  auth-state="{{authState}}"
+  open-request="{{openRequest}}"
+  transport="{{transport}}"
+  bind:submitted="onIntroSubmitted"
+/>
+```
+
+`transport` 不传时用 `src/mock.ts` 的桩（四种返回）；上线换成真实 `wx.request`。
+宿主工程壳属 S3-MINI 工单范围，本单按「依赖其他工单先用接口桩或 mock 先行」交付组件与桩。
 
 ## 三条验收标准怎么证明
 
@@ -45,7 +79,13 @@ npx jest --coverage     # 单元测试 + 覆盖率
 
 断言方式是**逐字比对需求给定的文案**（`ERROR_MESSAGES.conflict409` 等），不是"包含关键词"。另有 `四条文案互不相同，不会串台` 防止改文案时串行。
 
-截图说明：`preview/index.html` 按 `index.wxml` + `index.wxss` 同构渲染（同一套 class、同一套文案常量），用真实 Chromium 在 375×812 下截取，不是手绘示意图。真机上 `t-popup` 的遮罩与圆角由 TDesign 提供，样式值与此处一致。
+截图说明：`preview/index.html` 按 `index.wxml` + `index.wxss` 同构渲染（同一套 class、同一套文案常量），用真实 Chromium 在 375×812 下截取，不是手绘示意图，也**不是**在真机 / 微信开发者工具里截的——本机没有可登录的开发者工具环境，这一点如实说明。真机上 `t-popup` 的遮罩与圆角由 TDesign 提供，样式值与此处一致。
+
+七张图可以用一条命令重新生成，任何人拿到仓库都能核对，不必信截图本身：
+
+```bash
+node tools/shoot.mjs     # 逐张打印 state 名，覆盖 01–07
+```
 
 ### AC2 留言少于 20 字时提交按钮不可点 —— 有单元测试
 
@@ -109,4 +149,4 @@ npx jest --coverage     # 单元测试 + 覆盖率
 
 - 全部为虚构数据：嘉宾「李某（虚构样本）」、企业信息为占位文本。
 - 交付物中不含客户名称，仓库名与包名均为通用名。
-- 无任何第三方 SDK，无向境外发送数据的依赖；`package.json` 只有 jest / ts-jest / typescript 三个开发依赖。
+- 无任何第三方 SDK，无向境外发送数据的依赖；`package.json` 只有 jest / ts-jest / typescript / playwright-core（仅截图工具用）四个开发依赖，运行时零依赖。
