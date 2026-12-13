@@ -1,0 +1,77 @@
+=== /home/ubuntuuser/work/evidence/2655 @ 2026-12-12T06:34:23Z ===
+
+--- node/npm ---
+v22.23.5
+10.9.9
+
+--- tsc --noEmit ---
+exit=0 (0 errors)
+
+--- jest --coverage ---
+    ✓ 429 → 逐字文案「今日申请次数已用完」
+    ✓ 401 → 跳认证页，不在弹层里显示错误
+    ✓ 其他错误码 → 通用文案，不暴露后端细节 (1 ms)
+    ✓ 四条文案互不相同，不会串台
+    ✓ mock transport 能分别产出四种状态码
+    ✓ sequence transport 按次序返回，末位重复（用于录屏连续操作）
+    ✓ mock 响应体里的 message 与界面文案一致，避免前后端各写一套
+
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |     100 |    93.75 |     100 |     100 |                   
+ logic.ts |     100 |    93.75 |     100 |     100 | 105               
+ mock.ts  |     100 |      100 |     100 |     100 |                   
+----------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       33 passed, 33 total
+Snapshots:   0 total
+Time:        1.338 s, estimated 2 s
+Ran all test suites.
+
+--- 文件清单 ---
+./README.md
+./components/podcast-intro-request/index.json
+./components/podcast-intro-request/index.ts
+./components/podcast-intro-request/index.wxml
+./components/podcast-intro-request/index.wxss
+./coverage/clover.xml
+./coverage/coverage-final.json
+./coverage/lcov-report/base.css
+./coverage/lcov-report/block-navigation.js
+./coverage/lcov-report/favicon.png
+./coverage/lcov-report/index.html
+./coverage/lcov-report/logic.ts.html
+./coverage/lcov-report/mock.ts.html
+./coverage/lcov-report/prettify.css
+./coverage/lcov-report/prettify.js
+./coverage/lcov-report/sort-arrow-sprite.png
+./coverage/lcov-report/sorter.js
+./coverage/lcov.info
+./evidence/clean_run.txt
+./jest.config.js
+./package-lock.json
+./package.json
+./preview/index.html
+./screenshots/01-弹层-表单.png
+./screenshots/02-留言不足20字-按钮置灰.png
+./screenshots/03-成功.png
+./screenshots/04-409已提交过申请.png
+./screenshots/05-429今日次数用完.png
+./screenshots/06-401跳转认证页.png
+./screenshots/07-状态按钮三种.png
+./src/logic.ts
+./src/mock.ts
+./tests/logic.test.ts
+./tsconfig.json
+./types/wx.d.ts
+
+--- 截图 ---
+drwxr-xr-x 11 ubuntuuser ubuntuuser  4096 Dec 12 14:34 ..
+-rw-r--r--  1 ubuntuuser ubuntuuser 60751 Dec 12 14:33 01-弹层-表单.png
+-rw-r--r--  1 ubuntuuser ubuntuuser 43532 Dec 12 14:33 02-留言不足20字-按钮置灰.png
+-rw-r--r--  1 ubuntuuser ubuntuuser 31002 Dec 12 14:33 03-成功.png
+-rw-r--r--  1 ubuntuuser ubuntuuser 25671 Dec 12 14:33 04-409已提交过申请.png
+-rw-r--r--  1 ubuntuuser ubuntuuser 28694 Dec 12 14:33 05-429今日次数用完.png
+-rw-r--r--  1 ubuntuuser ubuntuuser 29463 Dec 12 14:33 06-401跳转认证页.png
+-rw-r--r--  1 ubuntuuser ubuntuuser 52032 Dec 12 14:33 07-状态按钮三种.png

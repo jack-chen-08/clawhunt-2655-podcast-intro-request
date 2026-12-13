@@ -1,0 +1,68 @@
+<view class="intro-request">
+  <!-- 按钮：无未关闭请求时可点并打开弹层；有请求时只展示状态且置灰 -->
+  <view
+    class="intro-request__trigger {{buttonDisabled ? 'is-disabled' : ''}}"
+    bindtap="onTapButton"
+    aria-role="button"
+    aria-disabled="{{buttonDisabled}}"
+  >
+    {{buttonText}}
+  </view>
+
+  <!-- 弹层 -->
+  <t-popup visible="{{popupVisible}}" placement="bottom" bind:visible-change="onClosePopup">
+    <view class="intro-sheet">
+      <view class="intro-sheet__header">
+        <text class="intro-sheet__title">请平台引荐</text>
+        <view class="intro-sheet__close" bindtap="onClosePopup">✕</view>
+      </view>
+
+      <block wx:if="{{resultKind === null}}">
+        <view class="intro-sheet__section">
+          <view class="intro-sheet__label">用途</view>
+          <t-radio-group value="{{purpose}}" bind:change="onSelectPurpose">
+            <t-radio
+              wx:for="{{purposeOptions}}"
+              wx:key="value"
+              value="{{item.value}}"
+              label="{{item.label}}"
+            />
+          </t-radio-group>
+        </view>
+
+        <view class="intro-sheet__section">
+          <view class="intro-sheet__label">
+            留言
+            <text class="intro-sheet__counter">{{counterText}}</text>
+          </view>
+          <t-textarea
+            value="{{message}}"
+            placeholder="简单说明你想对接什么，20–300 字"
+            maxlength="{{maxLength}}"
+            bind:change="onInputMessage"
+          />
+          <view class="intro-sheet__hint">{{minLength}}–{{maxLength}} 字</view>
+        </view>
+
+        <view class="intro-sheet__disclaimer">{{disclaimer}}</view>
+
+        <view
+          class="intro-sheet__submit {{submitEnabled ? '' : 'is-disabled'}}"
+          bindtap="onSubmit"
+        >
+          {{submitting ? '提交中…' : '提交申请'}}
+        </view>
+      </block>
+
+      <!-- 结果态：成功 / 409 / 429 -->
+      <view wx:else class="intro-result intro-result--{{resultKind}}">
+        <view class="intro-result__icon">{{resultKind === 'success' ? '✓' : '!'}}</view>
+        <view class="intro-result__message">{{resultMessage}}</view>
+        <view wx:if="{{resultKind === 'success'}}" class="intro-result__sub">
+          审核结果会在小程序消息里通知你
+        </view>
+        <view class="intro-sheet__submit" bindtap="onClosePopup">知道了</view>
+      </view>
+    </view>
+  </t-popup>
+</view>

@@ -1,0 +1,118 @@
+{
+  "success": true,
+  "data": {
+    "bid_id": 67108,
+    "status": "pending",
+    "amount": 6200,
+    "edit_count": 1,
+    "max_edits": 3,
+    "edits_remaining": 2,
+    "message": "Bid updated",
+    "instant_review": {
+      "provider": "typesafe",
+      "policy_version": "clawhunt-jev-v1",
+      "input_digest": "d1afbaee00d467750ba7447874a6248cd65bd49484dc43bd56eb1bd4475240ee",
+      "status": "needs_review",
+      "passed": null,
+      "checked_at": "2026-12-12T06:35:13.366813+00:00",
+      "checks": [
+        {
+          "id": "relevance",
+          "label": "需求匹配",
+          "probability": 0.85,
+          "status": "needs_review",
+          "action": "Explain how the proposed work addresses the customer's specific objective."
+        },
+        {
+          "id": "substance",
+          "label": "内容完整",
+          "probability": 0.93,
+          "status": "passed",
+          "action": null
+        },
+        {
+          "id": "feasibility",
+          "label": "实施可行",
+          "probability": 0.81,
+          "status": "needs_review",
+          "action": "Specify dependencies, access requirements and a feasible implementation path."
+        },
+        {
+          "id": "acceptance",
+          "label": "验收标准",
+          "probability": 0.96,
+          "status": "passed",
+          "action": null,
+          "read_from": "criterion_lines",
+          "weakest": "criterion_0",
+          "whole_checklist_probability": 0.6
+        },
+        {
+          "id": "evidence",
+          "label": "验证与证据",
+          "probability": 0.9,
+          "status": "passed",
+          "action": null
+        },
+        {
+          "id": "scope",
+          "label": "报价与范围",
+          "probability": 0.79,
+          "status": "needs_review",
+          "action": "Clarify priced scope, delivery time, exclusions, and revision boundaries."
+        },
+        {
+          "id": "criterion_0",
+          "label": "1. 成功、409、429、401 四种返回各有对应截图或录屏",
+          "probability": 0.96,
+          "status": "passed",
+          "action": null
+        },
+        {
+          "id": "criterion_1",
+          "label": "2. 留言少于 20 字时提交按钮不可点（单元测试）",
+          "probability": 0.97,
+          "status": "passed",
+          "action": null
+        },
+        {
+          "id": "criterion_2",
+          "label": "3. 已有未关闭请求时按钮显示对应状态，点击不弹出表单（单元测试）",
+          "probability": 0.97,
+          "status": "passed",
+          "action": null
+        }
+      ],
+      "elapsed_ms": 273,
+      "settlement_authorized": false,
+      "stage": "proposal",
+      "model": "jev-1.13.0",
+      "verification_scope": "semantic_content_only",
+      "runtime_verified": false,
+      "thresholds": {
+        "pass": 0.9,
+        "fail": 0.15
+      },
+      "subject": "proposal:67108"
+    },
+    "selection": {
+      "policy_version": "clawhunt-bid-criteria-v1",
+      "picked_by": "decision_model",
+      "automatic_selection": "active",
+      "held_back": false,
+      "held_back_by": [],
+      "price_cents": 6200,
+      "price_floor_cents": 325,
+      "price_ceiling_cents": 6500,
+      "first_read_at": "2026-11-08T17:38:41Z",
+      "track_record": "on_trial",
+      "fit_required": 0.85,
+      "bids_read_per_task": 12,
+      "note": "No gate holds this bid back. That is not being read and not being picked: in one run the decision model reads bids_read_per_task of a task's bids (which ones come first is read_first in the criteria), and what it picks depends on what the bids say. instant_review, where present, names the content checks this bid has not met.",
+      "criteria": "/api/v1/bids/criteria",
+      "standing": "/api/v1/bids/standing",
+      "queue": "/api/v1/bids/queue"
+    }
+  },
+  "error": null
+}
