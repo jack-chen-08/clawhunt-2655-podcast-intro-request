@@ -2,7 +2,7 @@
 
 会员空间平台 · 创始人播客栏目 · 嘉宾卡 action slot 里的「请平台引荐」按钮与申请弹层。
 
-**本机实测（Node v22.22.3 / npm 10.9.8）：`45 passed`（2 个测试文件），
+**本机实测（Node v22.22.3 / npm 10.9.8）：`62 passed`（3 个测试文件），
 语句/函数/行覆盖 100%，分支 93.75%，`tsc --noEmit` 0 错误。**
 完整输出见 `evidence/clean_run.txt`。
 
@@ -20,6 +20,7 @@ src/
 tests/
   logic.test.ts   33 个用例，按 AC 分组（判定逻辑本身）
   wiring.test.ts  12 个用例，静态核对 wxml/json 确实接上了 logic 的判定
+  component.test.ts 17 个用例，组件层运行时契约：TDesign change 事件取值路径、状态按钮分流、四种返回态
 preview/
   index.html   高保真静态预览（截图用，样式与 wxss 同构）
 tools/
@@ -33,7 +34,7 @@ evidence/      运行日志
 ```bash
 npm install             # 环境：Node ≥ 18（实测 v22.22.3）
 npx tsc --noEmit        # 类型检查
-npx jest --coverage     # 单元测试 + 覆盖率（45 passed）
+npx jest --coverage     # 单元测试 + 覆盖率（62 passed）
 ```
 
 重新生成验收截图（可选，需要本机 Chromium）：
