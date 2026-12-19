@@ -22,11 +22,12 @@ tests/
   wiring.test.ts  12 个用例，静态核对 wxml/json 确实接上了 logic 的判定
   component.test.ts 17 个用例，组件层运行时契约：TDesign change 事件取值路径、状态按钮分流、四种返回态
 preview/
-  index.html   高保真静态预览（截图用，样式与 wxss 同构）
+  index.html   高保真静态预览（v1 用；v2 截图已改为开发者工具实拍，此处保留作对照）
 tools/
-  shoot.mjs    用 Chromium 重新生成 screenshots/ 七张图（可复现，非手绘）
-screenshots/   7 张验收截图
-evidence/      运行日志
+  shoot.mjs    用 Chromium 生成 v1 的静态预览截图（保留作对照）
+  make_devtools_demo.py  生成微信开发者工具演示工程（8 个场景页）
+screenshots/   7 张验收截图（2026-12-20 微信开发者工具 2.02.0 测试号上重拍）
+evidence/      运行日志 + devtools_capture.md（截图拍摄环境与场景对照）
 ```
 
 ## 运行与测试
@@ -37,12 +38,16 @@ npx tsc --noEmit        # 类型检查
 npx jest --coverage     # 单元测试 + 覆盖率（62 passed）
 ```
 
-重新生成验收截图（可选，需要本机 Chromium）：
+重新生成验收截图：
 
 ```bash
-npm i -D playwright-core      # 已随 devDependencies 安装
-node tools/shoot.mjs          # 输出到 screenshots/，逐张打印 state 名
-CHROME_PATH=/path/to/chrome node tools/shoot.mjs   # 指定浏览器
+# v2：在微信开发者工具（测试号 / 游客模式）里点一遍再截，见 evidence/devtools_capture.md
+python3 tools/make_devtools_demo.py <开发者工具工程目录>
+# 在模拟器里：点「请平台引荐」→ 选「业务合作」→ 输入留言 → 点「提交申请」→ 截图
+# （本机用 C:\wxdev\shoot2655.py 经 CDP 驱动，脚本随交付记录在 evidence/devtools_capture.md）
+
+# v1 的静态预览截图（保留对照，需要本机 Chromium）：
+node tools/shoot.mjs
 ```
 
 ## 怎么挂进宿主页
@@ -80,7 +85,7 @@ CHROME_PATH=/path/to/chrome node tools/shoot.mjs   # 指定浏览器
 
 断言方式是**逐字比对需求给定的文案**（`ERROR_MESSAGES.conflict409` 等），不是"包含关键词"。另有 `四条文案互不相同，不会串台` 防止改文案时串行。
 
-截图说明：`preview/index.html` 按 `index.wxml` + `index.wxss` 同构渲染（同一套 class、同一套文案常量），用真实 Chromium 在 375×812 下截取，不是手绘示意图，也**不是**在真机 / 微信开发者工具里截的——本机没有可登录的开发者工具环境，这一点如实说明。真机上 `t-popup` 的遮罩与圆角由 TDesign 提供，样式值与此处一致。
+截图说明（v2 返工重拍）：七张图均在**微信开发者工具 2.02.0** 的模拟器里以测试号（AppID `wxed2154675ac2e718`）实拍，工程内放的是本仓的 `components/podcast-intro-request/*` 与 `src/logic.ts` / `src/mock.ts`（tsc 编译），依赖 `tdesign-miniprogram@1.18.1`。四张结果态截图是**真的在模拟器里点「请平台引荐」→ 选「业务合作」→ 输入留言 → 点「提交申请」**之后截的，不是静态 HTML；提交走 `createMockTransport(...)` 本地桩，无网络请求。拍摄环境与场景对照见 `evidence/devtools_capture.md`。v1 的 `preview/index.html` 静态预览图保留在 git 历史里作对照。
 
 七张图可以用一条命令重新生成，任何人拿到仓库都能核对，不必信截图本身：
 
